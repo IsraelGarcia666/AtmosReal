@@ -7,8 +7,8 @@
     <title>AtmosReal - Planetary Weather Intelligence</title>
     <link rel="icon" type="image/svg+xml" href="/AtmosReal/favicon.svg" />
 
-    <script type="module" crossorigin src="/AtmosReal/assets/index-BHPoxArk.js"></script>
-    <link rel="stylesheet" crossorigin href="/AtmosReal/assets/index-CI4L2uEd.css">
+    <script type="module" crossorigin src="/AtmosReal/assets/index-M-lB_Yrj.js"></script>
+    <link rel="stylesheet" crossorigin href="/AtmosReal/assets/index-CppcdgRX.css">
   </head>
 
   <body class="bg-slate-950 text-white">
@@ -275,15 +275,79 @@
           Data provider: Open-Meteo
         </p>
 
-        <!-- Interactive five-day temperature forecast chart -->
+        <!-- Interactive five-day weather forecast chart -->
         <div class="bg-slate-900 rounded-xl p-4 mt-6">
           <h3 class="text-xl font-semibold text-sky-300 mb-4">
-            Temperature Trends
+            Weather Trends
           </h3>
 
+          <!-- Weather metric and chart type controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <label class="text-sm text-slate-300">
+              Weather metric
+              <select
+                id="chart-metric"
+                class="block w-full mt-2 p-2 rounded-lg bg-slate-950 border border-sky-700 text-white cursor-pointer"
+              >
+                <option value="temperature">Temperature</option>
+                <option value="precipitation">Precipitation probability</option>
+              </select>
+            </label>
+
+            <label class="text-sm text-slate-300">
+              Chart type
+              <select
+                id="chart-type"
+                class="block w-full mt-2 p-2 rounded-lg bg-slate-950 border border-sky-700 text-white cursor-pointer"
+              >
+                <option value="line">Line chart</option>
+                <option value="bar">Bar chart</option>
+                <option value="area">Area chart</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Temperature visibility controls -->
+          <div id="temperature-controls" class="mb-4">
+            <p class="text-sm text-slate-400 mb-2">
+              Select temperatures to display:
+            </p>
+
+            <div class="flex flex-wrap gap-4">
+              <label
+                class="flex items-center gap-2 text-amber-400 cursor-pointer"
+              >
+                <input
+                  id="show-max"
+                  type="checkbox"
+                  class="w-5 h-5 accent-amber-400"
+                  checked
+                />
+                Maximum
+              </label>
+
+              <label
+                class="flex items-center gap-2 text-cyan-400 cursor-pointer"
+              >
+                <input
+                  id="show-min"
+                  type="checkbox"
+                  class="w-5 h-5 accent-cyan-400"
+                  checked
+                />
+                Minimum
+              </label>
+            </div>
+          </div>
+
+          <!-- Interactive chart -->
           <div class="relative h-64 md:h-80">
             <canvas id="temperature-chart"></canvas>
           </div>
+
+          <p class="text-xs text-slate-400 mt-4 text-center">
+            Hover or tap the chart to explore forecast values.
+          </p>
         </div>
 
         <a href="#observation-scene" class="inline-block mt-4 text-cyan-400">
