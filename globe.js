@@ -2,15 +2,19 @@ import Globe from "globe.gl";
 import $ from "jquery";
 import { enableIllumination } from "./illumination.js";
 import { fetchWeather, displayWeather } from "./weather.js";
-import { searchLocations } from "./geocoding.js";
+import { searchLocations, reverseGeocode } from "./geocoding.js";
 
 // Select the HTML container for the 3D Earth.
 const container = document.getElementById("globe");
+
 // Track the active weather request.
 let activeWeatherRequest = null;
 
+// Track the active reverse geocoding request.
+let activeReverseRequest = null;
+
 // Calculate the initial camera distance based on screen proportions.
-function getHomeAltitude() {
+function getHomeAltitude(forExploration = false) {
   // Use a wider planetary view on compact landscape screens.
   if (
     window.matchMedia(
@@ -20,6 +24,14 @@ function getHomeAltitude() {
     return 3.8;
   }
 
+  // Provide additional space for the desktop introductory tagline.
+  if (
+    !forExploration &&
+    window.matchMedia("(min-width: 1024px) and (min-height: 650px)").matches
+  ) {
+    return 3.0;
+  }
+
   const aspectRatio = container.clientHeight / container.clientWidth;
 
   return Math.max(2.5, 2.6 * aspectRatio - 1);
@@ -27,7 +39,7 @@ function getHomeAltitude() {
 
 // Calculate the wider exploration camera distance.
 function getExplorationAltitude() {
-  return getHomeAltitude() + 1.0;
+  return getHomeAltitude(true) + 1.0;
 }
 
 // Initialize the interactive globe.
@@ -91,6 +103,12 @@ function selectLocation(lat, lng, locationName = null) {
     activeWeatherRequest.abort();
   }
 
+  // Cancel any previous geographical lookup.
+  if (activeReverseRequest) {
+    activeReverseRequest.abort();
+    activeReverseRequest = null;
+  }
+
   // Show a loading message.
   $("#coordinates").text("Retrieving weather data...");
   $("#weather-panel").addClass("hidden");
@@ -98,10 +116,46 @@ function selectLocation(lat, lng, locationName = null) {
 
   // Retrieve weather data for the selected location.
   activeWeatherRequest = fetchWeather(lat, lng)
-    .done(function (data) {
+    .done(async function (data) {
       console.log("AtmosReal weather data:", data);
 
-      displayWeather(data, lat, lng, locationName);
+      const weatherRequest = activeWeatherRequest;
+      let resolvedName = locationName;
+
+      // Identify the location when clicking directly on Earth.
+      if (!resolvedName) {
+        try {
+          activeReverseRequest = reverseGeocode(lat, lng);
+          const result = await activeReverseRequest;
+          const place = result.features?.[0]?.properties;
+
+          if (place) {
+            const parts = [
+              place.city ||
+                place.town ||
+                place.village ||
+                place.municipality ||
+                place.name,
+              place.state,
+              place.country,
+            ].filter(Boolean);
+
+            if (parts.length) {
+              resolvedName = `Near ${[...new Set(parts)].join(", ")}`;
+            }
+          }
+        } catch (error) {
+          // Retain coordinates if geographical identification fails.
+          console.log("Location name unavailable.");
+        }
+      }
+
+      // Ignore outdated results after another selection or reset.
+      if (activeWeatherRequest !== weatherRequest) {
+        return;
+      }
+
+      displayWeather(data, lat, lng, resolvedName);
 
       $("#coordinates").text(
         `Latitude: ${lat.toFixed(2)}° | Longitude: ${lng.toFixed(2)}°`,
@@ -215,6 +269,12 @@ function resetObservation() {
     activeWeatherRequest = null;
   }
 
+  // Cancel pending reverse geocoding requests.
+  if (activeReverseRequest) {
+    activeReverseRequest.abort();
+    activeReverseRequest = null;
+  }
+
   // Restore the original guidance panels.
   $("#left-weather, #right-weather").addClass("hidden");
   $("#left-guidance, #right-guidance").removeClass("hidden");
@@ -253,6 +313,13 @@ function resetObservation() {
 
   // Restore the cinematic introduction state.
   $("#observation-scene").attr("data-stage", "intro");
+
+  // Synchronize the tagline with the lunar fade-in.
+  $("#intro-tagline")
+    .stop(true, false)
+    .css("opacity", 0)
+    .delay(1200)
+    .fadeTo(3400, 1);
 
   // Synchronize the Start here button with the lunar fade-in.
   $("#start-btn")
@@ -427,6 +494,9 @@ $("#search-form").on("submit", function (event) {
 $("#start-btn").on("click", function () {
   // Gradually fade out the button together with the lunar landscape.
   $(this).prop("disabled", true).fadeTo(3400, 0);
+
+  // Fade out the introductory tagline.
+  $("#intro-tagline").fadeTo(3400, 0);
 
   // Preserve the current planetary orientation.
   const view = earth.pointOfView();

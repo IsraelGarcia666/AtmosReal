@@ -61,6 +61,11 @@
           </div>
         </header>
 
+        <!-- Introduce the educational purpose of AtmosReal -->
+        <p id="intro-tagline">
+          Explore Earth. Discover geography. Interact with live weather data.
+        </p>
+
         <!-- Cinematic introduction button -->
         <button id="start-btn" type="button" class="control-btn">
           Start here →
@@ -137,6 +142,18 @@
 
           <div id="current-weather-summary"></div>
         </div>
+        <p class="mt-3 text-xs text-slate-400">
+          Location data:
+          <a
+            href="https://www.openstreetmap.org/copyright"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sky-300 underline"
+          >
+            © OpenStreetMap contributors
+          </a>
+          via Photon.
+        </p>
       </aside>
 
       <!-- Right glass panel -->
@@ -273,6 +290,81 @@
         >
           Data provider: Open-Meteo
         </p>
+
+        <!-- Interactive five-day weather forecast chart -->
+        <div class="bg-slate-900 rounded-xl p-4 mt-6">
+          <h3 class="text-xl font-semibold text-sky-300 mb-4">
+            Weather Trends
+          </h3>
+
+          <!-- Weather metric and chart type controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <label class="text-sm text-slate-300">
+              Weather metric
+              <select
+                id="chart-metric"
+                class="block w-full mt-2 p-2 rounded-lg bg-slate-950 border border-sky-700 text-white cursor-pointer"
+              >
+                <option value="temperature">Temperature</option>
+                <option value="precipitation">Precipitation probability</option>
+              </select>
+            </label>
+
+            <label class="text-sm text-slate-300">
+              Chart type
+              <select
+                id="chart-type"
+                class="block w-full mt-2 p-2 rounded-lg bg-slate-950 border border-sky-700 text-white cursor-pointer"
+              >
+                <option value="line">Line chart</option>
+                <option value="bar">Bar chart</option>
+                <option value="area">Area chart</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Temperature visibility controls -->
+          <div id="temperature-controls" class="mb-4">
+            <p class="text-sm text-slate-400 mb-2">
+              Select temperatures to display:
+            </p>
+
+            <div class="flex flex-wrap gap-4">
+              <label
+                class="flex items-center gap-2 text-amber-400 cursor-pointer"
+              >
+                <input
+                  id="show-max"
+                  type="checkbox"
+                  class="w-5 h-5 accent-amber-400"
+                  checked
+                />
+                Maximum
+              </label>
+
+              <label
+                class="flex items-center gap-2 text-cyan-400 cursor-pointer"
+              >
+                <input
+                  id="show-min"
+                  type="checkbox"
+                  class="w-5 h-5 accent-cyan-400"
+                  checked
+                />
+                Minimum
+              </label>
+            </div>
+          </div>
+
+          <!-- Interactive chart -->
+          <div class="relative h-64 md:h-80">
+            <canvas id="temperature-chart"></canvas>
+          </div>
+
+          <p class="text-xs text-slate-400 mt-4 text-center">
+            Hover or tap the chart to explore forecast values.
+          </p>
+        </div>
 
         <a href="#observation-scene" class="inline-block mt-4 text-cyan-400">
           ↑ Return to Earth
