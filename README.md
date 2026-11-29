@@ -1,11 +1,14 @@
 # 🌍 AtmosReal – Planetary Weather Intelligence
 
-**Version:** 0.2.0
-**Status:** Under development  
-**Developer:** Israel Garcia Real
+**Version:** 0.5.0  
+**Status:** Functional – Preparing final academic submission  
+**Developer:** Israel Garcia Real  
 **Course:** Web Development 1 – Front End  
 **Institution:** Laurea University of Applied Sciences  
 **Assignment:** Project 3 – JavaScript Application Using External Libraries
+
+**Live application:** https://israelgarciareal.dev/AtmosReal/  
+**GitHub repository:** https://github.com/IsraelGarcia666/AtmosReal
 
 ## Project Overview
 
@@ -20,34 +23,65 @@ The visual concept combines a cybernetic design with realistic
 planetary colors, atmospheric effects and dynamic themes based on
 day, night and weather conditions.
 
-## Planned Features
+## Main Features
 
+- Cinematic Moon-inspired introduction
 - Interactive rotating 3D Earth
 - Manual rotation and zoom
+- Smooth planetary camera transitions
+- Real-time solar illumination and nighttime city lights
+- Real-time and exploration observation modes
 - Geographical location selection
-- City search
+- Worldwide city search
+- Reverse geocoding and geographical identification
 - Current weather information
 - Five-day weather forecast
-- Interactive forecast charts
-- Dynamic day and night themes
-- Weather-dependent visual effects
+- Interactive temperature and precipitation charts
+- Line, bar and area chart visualization
+- Weather-dependent visual themes
+- Transparent glass interface
 - Responsive desktop and mobile layouts
+- Touchscreen navigation and pinch zoom
+- Educational geographical exploration
 
-## Planned Technologies
+## Educational Value
 
-| Technology     | Purpose                           |
-| -------------- | --------------------------------- |
-| HTML5          | Application structure             |
-| CSS3           | Custom styling                    |
-| JavaScript     | Application logic                 |
-| Tailwind CSS   | Responsive user interface         |
-| jQuery         | Events, AJAX and DOM manipulation |
-| Globe.gl       | Interactive 3D Earth              |
-| Three.js       | 3D graphics                       |
-| Open-Meteo     | Weather forecast API              |
-| Apache ECharts | Data visualization                |
-| Vite           | Development and build environment |
-| GitHub Pages   | Application deployment            |
+AtmosReal encourages users to discover our planet through interactive
+weather and geographical exploration.
+
+The integration of reverse geocoding allows users to identify
+unfamiliar cities, towns, regions and countries by selecting
+locations directly on Earth.
+
+This educational dimension emerged naturally during the development
+and testing process, when exploring the globe revealed geographical
+relationships that were previously unfamiliar to the developer.
+
+The combination of geographical discovery, current weather information,
+day and night illumination and interactive forecasts provides an
+engaging environment for learning about our planet.
+
+## Technologies Used
+
+| Technology               | Purpose                                       |
+| ------------------------ | --------------------------------------------- |
+| HTML5                    | Application structure                         |
+| CSS3                     | Custom styling and cinematic animations       |
+| JavaScript               | Application logic                             |
+| Tailwind CSS             | Responsive user interface                     |
+| jQuery                   | Events, AJAX, animations and DOM manipulation |
+| Globe.gl                 | Interactive 3D Earth                          |
+| Three.js                 | 3D graphics and custom shaders                |
+| Solar Calculator         | Solar position calculations                   |
+| Open-Meteo               | Current weather and forecast data             |
+| Open-Meteo Geocoding API | Worldwide city search                         |
+| Photon                   | Reverse geocoding                             |
+| OpenStreetMap            | Geographical data                             |
+| Chart.js                 | Interactive weather charts                    |
+| Vite                     | Development and build environment             |
+| Git                      | Version control                               |
+| GitHub                   | Source code management                        |
+| GitHub Pages             | Application deployment                        |
 
 ## Initial Wireframes
 
@@ -59,6 +93,32 @@ weather dashboard and mobile interface.
 The final visual design may evolve during development.
 
 ## Development History
+
+### v0.5.0 – Advanced Weather Visualization & Geographical Discovery (2026-11-29)
+
+- Implemented dynamic weather-dependent interface colors and
+  atmospheric dashboard effects.
+- Integrated Chart.js for interactive five-day weather visualization.
+- Added line, bar and area chart options.
+- Implemented temperature and precipitation probability charts.
+- Added explicit checkbox controls for maximum and minimum temperatures.
+- Added interactive chart tooltips for desktop and touchscreen devices.
+- Integrated Photon reverse geocoding using OpenStreetMap data.
+- Implemented geographical identification when selecting locations
+  directly on Earth.
+- Preserved coordinate-based weather retrieval when geographical
+  identification is unavailable.
+- Implemented cancellation of unfinished geographical lookup requests.
+- Introduced an educational tagline synchronized with the cinematic
+  lunar landscape and Start here button animations.
+- Refined desktop camera positioning to improve the introductory
+  composition while preserving mobile layouts.
+
+AtmosReal extends beyond conventional weather applications by
+combining cinematic planetary exploration, geographical discovery
+and interactive weather analytics.
+
+Explore Earth. Discover geography. Interact with live weather data.
 
 ### v0.4.1 – Cinematic Transition Refinements (2026-11-28)
 
@@ -129,7 +189,9 @@ rotation before entering the interactive weather experience.
 - Mobile camera distance requires further optimization.
 - Large JavaScript bundle generates a non-critical build warning.
 
-These limitations will be addressed in future versions.
+Most of these layout and responsiveness limitations were
+addressed in subsequent versions. JavaScript bundle size
+optimization remains a future development objective.
 
 ### Version 0.2.0 – Interactive 3D Earth
 
@@ -157,19 +219,75 @@ These limitations will be addressed in future versions.
 
 ## External Resources and Technical References
 
-- Globe.gl: https://globe.gl/
-- Globe.gl day/night example:
+### Course Materials
+
+- Laurea University of Applied Sciences.
+  Web Development 1 – Front End.
+  Juho Kastemaa course materials, tutorials, workshop exercises
+  and assignment instructions available in Canvas (2026).
+
+### jQuery and JavaScript Learning Resources
+
+- jQuery:
+  https://jquery.com/
+- jQuery Releases:
+  https://releases.jquery.com/
+- W3Schools – jQuery Syntax:
+  https://www.w3schools.com/jquery/jquery_syntax.asp
+- W3Schools – jQuery Selectors:
+  https://www.w3schools.com/jquery/jquery_selectors.asp
+- jQuery Learning Center – Introduction to Events:
+  https://learn.jquery.com/events/introduction-to-events/
+- jQuery Learning Center – Effects:
+  https://learn.jquery.com/effects/
+- jQuery AJAX Shorthand Methods:
+  https://api.jquery.com/category/ajax/shorthand-methods/
+- jQuery .load() Method:
+  https://api.jquery.com/load/
+- jQuery AJAX:
+  https://api.jquery.com/jQuery.ajax/
+
+### Planetary Visualization and 3D Graphics
+
+- Globe.gl:
+  https://globe.gl/
+- Globe.gl – Day and Night Cycle Example:
   https://globe.gl/example/day-night-cycle/
-- Globe.gl cloud example:
+- Globe.gl – Clouds Example:
   https://globe.gl/example/clouds/
-- Three.js: https://threejs.org/
-- Three.js color management:
+- Three.js:
+  https://threejs.org/
+- Three.js – Color Management:
   https://threejs.org/manual/pages/color-management.html
-- Tailwind CSS: https://tailwindcss.com/
-- jQuery: https://jquery.com/
-- Vite: https://vite.dev/
 - Solar Calculator:
   https://www.npmjs.com/package/solar-calculator
+
+### Weather and Geographical Data
+
+- Open-Meteo Weather Forecast API:
+  https://open-meteo.com/en/docs
+- Open-Meteo Geocoding API:
+  https://open-meteo.com/en/docs/geocoding-api
+- Photon – Reverse Geocoding:
+  https://github.com/komoot/photon
+- OpenStreetMap contributors:
+  https://www.openstreetmap.org/copyright
+
+### Weather Data Visualization
+
+- Chart.js:
+  https://www.chartjs.org/docs/latest/
+
+### Styling and Development Tools
+
+- Tailwind CSS:
+  https://tailwindcss.com/
+- Vite:
+  https://vite.dev/
+- Git:
+  https://git-scm.com/
+- GitHub Pages:
+  https://docs.github.com/en/pages
 
 The Earth, nighttime lights, clouds and starfield textures
 are sourced from Globe.gl and Three-globe example assets.
@@ -182,6 +300,39 @@ and do not represent live meteorological conditions.
 
 Third-party assets remain subject to their respective
 licenses and usage conditions.
+
+## Future Development
+
+AtmosReal is intended to continue evolving beyond its initial
+academic submission.
+
+Potential future developments include:
+
+- Interactive geographical and cultural information cards.
+- Historical overviews of selected cities, towns and regions.
+- Photographs and visual information about selected locations.
+- Integration with Wikipedia and Wikimedia Commons.
+- Links to external historical, cultural and educational resources.
+- Advanced planetary weather and atmospheric visualizations.
+- Additional meteorological charts and analytical instruments.
+- Application performance and loading optimizations.
+
+The long-term vision is to combine weather intelligence, geography,
+history and cultural discovery within a unified interactive
+planetary experience.
+
+## Known Limitations
+
+- Earth's cloud texture is static and does not represent live
+  global cloud coverage.
+- Weather information is retrieved when a location is selected,
+  rather than continuously streamed.
+- Reverse geocoding identifies nearby geographical locations
+  and may not always return an exact locality.
+- Weather and geographical information depend on the availability
+  of external API services.
+- The relatively large JavaScript bundle may affect initial
+  loading performance on slower internet connections.
 
 ## AI Usage and Original Concept
 
@@ -211,6 +362,15 @@ developer.
 AI assistance has also served as a learning resource
 for understanding new technologies, programming
 concepts and development practices.
+
+During the advanced weather visualization phase, ChatGPT provided
+technical and educational assistance with weather classification,
+CSS custom properties, Chart.js configuration, reverse geocoding,
+asynchronous request handling and interface refinements.
+
+The developer established the creative direction, selected the
+features, implemented and tested the modifications, and made
+the final visual and functional design decisions.
 
 ## License
 

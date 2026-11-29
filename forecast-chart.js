@@ -1,19 +1,40 @@
 import Chart from "chart.js/auto";
+import $ from "jquery";
 
-// Store the active chart instance.
+// Store the active chart and latest forecast data.
 let temperatureChart = null;
+let forecastData = null;
 
-// Create an interactive five-day temperature forecast.
+// Receive forecast data when a geographical location is selected.
 export function displayTemperatureChart(daily) {
+  forecastData = daily;
+  renderChart();
+}
+
+// Render the chart according to the selected options.
+function renderChart() {
+  if (!forecastData) return;
+
   const canvas = document.getElementById("temperature-chart");
 
-  // Remove the previous chart when selecting a new location.
+  // Read the user's chart preferences.
+  const metric = $("#chart-metric").val();
+  const chartType = $("#chart-type").val();
+  const isTemperature = metric === "temperature";
+  const isArea = chartType === "area";
+  const isBar = chartType === "bar";
+  const unit = isTemperature ? "°C" : "%";
+
+  // Show temperature controls only when relevant.
+  $("#temperature-controls").toggle(isTemperature);
+
+  // Remove the previous chart.
   if (temperatureChart) {
     temperatureChart.destroy();
   }
 
-  // Convert forecast dates into readable weekday labels.
-  const labels = daily.time.map((date) =>
+  // Convert forecast dates into readable labels.
+  const labels = forecastData.time.map((date) =>
     new Date(`${date}T12:00:00`).toLocaleDateString("en-GB", {
       weekday: "short",
       day: "numeric",
@@ -21,33 +42,52 @@ export function displayTemperatureChart(daily) {
     }),
   );
 
-  // Create the temperature chart.
+  // Prepare a reusable dataset configuration.
+  function createDataset(label, data, color, hidden = false) {
+    return {
+      label: label,
+      data: data,
+      borderColor: color,
+      backgroundColor: isArea ? `${color}40` : color,
+      tension: 0.35,
+      pointRadius: 4,
+      borderWidth: 2,
+      fill: isArea ? "start" : false,
+      hidden: hidden,
+    };
+  }
+
+  // Select the appropriate weather datasets.
+  const datasets = isTemperature
+    ? [
+        createDataset(
+          "Maximum temperature",
+          forecastData.temperature_2m_max,
+          "#f59e0b",
+          !$("#show-max").is(":checked"),
+        ),
+        createDataset(
+          "Minimum temperature",
+          forecastData.temperature_2m_min,
+          "#22d3ee",
+          !$("#show-min").is(":checked"),
+        ),
+      ]
+    : [
+        createDataset(
+          "Precipitation probability",
+          forecastData.precipitation_probability_max,
+          "#60a5fa",
+        ),
+      ];
+
+  // Create the selected chart.
   temperatureChart = new Chart(canvas, {
-    type: "line",
+    type: isBar ? "bar" : "line",
 
     data: {
       labels: labels,
-
-      datasets: [
-        {
-          label: "Maximum temperature",
-          data: daily.temperature_2m_max,
-          borderColor: "#f59e0b",
-          backgroundColor: "#f59e0b",
-          tension: 0.35,
-          pointRadius: 4,
-          borderWidth: 2,
-        },
-        {
-          label: "Minimum temperature",
-          data: daily.temperature_2m_min,
-          borderColor: "#22d3ee",
-          backgroundColor: "#22d3ee",
-          tension: 0.35,
-          pointRadius: 4,
-          borderWidth: 2,
-        },
-      ],
+      datasets: datasets,
     },
 
     options: {
@@ -61,14 +101,13 @@ export function displayTemperatureChart(daily) {
 
       plugins: {
         legend: {
-          labels: {
-            color: "#cbd5e1",
-          },
+          // Temperature visibility is controlled by checkboxes.
+          display: false,
         },
         tooltip: {
           callbacks: {
             label: (context) =>
-              `${context.dataset.label}: ${context.parsed.y} °C`,
+              `${context.dataset.label}: ${context.parsed.y} ${unit}`,
           },
         },
       },
@@ -83,9 +122,11 @@ export function displayTemperatureChart(daily) {
           },
         },
         y: {
+          min: isTemperature ? undefined : 0,
+          max: isTemperature ? undefined : 100,
           ticks: {
             color: "#94a3b8",
-            callback: (value) => `${value} °C`,
+            callback: (value) => `${value} ${unit}`,
           },
           grid: {
             color: "rgba(148, 163, 184, 0.12)",
@@ -95,3 +136,6 @@ export function displayTemperatureChart(daily) {
     },
   });
 }
+
+// Update the chart whenever the user changes an option.
+$("#chart-metric, #chart-type, #show-max, #show-min").on("change", renderChart);

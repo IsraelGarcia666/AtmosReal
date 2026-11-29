@@ -171,6 +171,29 @@
   transition: all 0.3s ease;
 }
 
+/* Cinematic introduction tagline */
+#intro-tagline {
+  position: absolute;
+  bottom: calc(8% + 60px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 700px;
+  text-align: center;
+  font-size: clamp(0.75rem, 1.2vw, 1rem);
+  font-style: italic;
+  letter-spacing: 0.5px;
+  color: #67e8f9c7;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.9);
+  z-index: 30;
+  pointer-events: none;
+}
+
+/* Hide the tagline during exploration. */
+#observation-scene[data-stage="explore"] #intro-tagline {
+  display: none;
+}
+
 #start-btn:hover {
   background: rgba(14, 116, 144, 0.35);
   box-shadow: 0 0 25px rgba(var(--ar-accent-rgb), 0.3);
@@ -600,6 +623,12 @@
     padding: 6px 16px;
     min-height: 36px;
     letter-spacing: 0.5px;
+  }
+
+  #intro-tagline {
+    bottom: calc(4% + 44px);
+    font-size: 0.7rem;
+    letter-spacing: 0.2px;
   }
 
   /* Application header */
