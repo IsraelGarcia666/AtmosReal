@@ -1,7 +1,7 @@
 # 🌍 AtmosReal – Planetary Weather Intelligence
 
-**Version:** 0.5.0  
-**Status:** Functional – Preparing final academic submission  
+**Version:** 1.0.0  
+**Status:** Completed – Final academic release  
 **Developer:** Israel Garcia Real  
 **Course:** Web Development 1 – Front End  
 **Institution:** Laurea University of Applied Sciences  
@@ -9,6 +9,7 @@
 
 **Live application:** https://israelgarciareal.dev/AtmosReal/  
 **GitHub repository:** https://github.com/IsraelGarcia666/AtmosReal
+**Video presentation:** [AtmosReal – Planetary Weather Intelligence](https://youtu.be/ryCJI7wqBtM)
 
 ## Project Overview
 
@@ -83,6 +84,27 @@ engaging environment for learning about our planet.
 | GitHub                   | Source code management                        |
 | GitHub Pages             | Application deployment                        |
 
+## Video Presentation
+
+The project presentation is divided into two parts.
+
+### Part 1 – Technical Implementation
+
+- Software architecture and modular design.
+- API integration and geographical data flow.
+- Dynamic weather atmosphere.
+- jQuery events, AJAX, DOM manipulation and animations.
+- External JavaScript libraries and responsive design.
+
+### Part 2 – Live Application Demonstration
+
+- Cinematic lunar observation scene.
+- Interactive planetary exploration.
+- Real-time and exploration observation modes.
+- Worldwide city search and reverse geocoding.
+- Current weather and five-day forecasts.
+- Interactive weather charts and dynamic visual themes.
+
 ## Initial Wireframes
 
 The initial wireframes are stored in the `docs/wireframes/` directory.
@@ -90,9 +112,32 @@ The initial wireframes are stored in the `docs/wireframes/` directory.
 They represent the original concept for the landing page,
 weather dashboard and mobile interface.
 
-The final visual design may evolve during development.
+The final implementation evolved from these initial wireframes
+through iterative development, functional testing and responsive
+interface refinements.
 
 ## Development History
+
+### v1.0.0 – Final Academic Release (2026-11-30)
+
+- Completed the application for the Web Development 1 – Front End
+  course at Laurea University of Applied Sciences.
+- Consolidated the functionality developed throughout previous versions.
+- Completed the technical documentation and study guide.
+- Prepared software architecture and data-flow diagrams.
+- Completed the PowerPoint presentation covering the application
+  architecture, APIs, external libraries and jQuery implementation.
+- Recorded a two-part video presentation covering the technical
+  implementation and a live application demonstration.
+- Finalized the technical references, credits and AI usage disclosure.
+
+This release represents the first completed version of AtmosReal
+and the conclusion of its initial academic development phase.
+
+The project will remain open to future development, extending its
+educational, geographical and meteorological capabilities.
+
+**Explore Earth. Discover geography. Interact with live weather data.**
 
 ### v0.5.0 – Advanced Weather Visualization & Geographical Discovery (2026-11-29)
 
@@ -117,8 +162,6 @@ The final visual design may evolve during development.
 AtmosReal extends beyond conventional weather applications by
 combining cinematic planetary exploration, geographical discovery
 and interactive weather analytics.
-
-Explore Earth. Discover geography. Interact with live weather data.
 
 ### v0.4.1 – Cinematic Transition Refinements (2026-11-28)
 
