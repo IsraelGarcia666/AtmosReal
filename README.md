@@ -7,9 +7,9 @@
 **Institution:** Laurea University of Applied Sciences  
 **Assignment:** Project 3 – JavaScript Application Using External Libraries
 
-**Live application:** https://israelgarciareal.dev/AtmosReal/  
-**GitHub repository:** https://github.com/IsraelGarcia666/AtmosReal
-**Video presentation:** [AtmosReal – Planetary Weather Intelligence](https://youtu.be/ryCJI7wqBtM)
+- **Live application:** https://israelgarciareal.dev/AtmosReal/
+- **GitHub repository:** https://github.com/IsraelGarcia666/AtmosReal
+- **Video presentation:** [AtmosReal – Planetary Weather Intelligence](https://youtu.be/ryCJI7wqBtM)
 
 ## Project Overview
 
